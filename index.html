@@ -1293,20 +1293,17 @@
             const tarjetas = document.querySelectorAll('.actividad-sd2-card');
             const botones = document.querySelectorAll('.filtro-sd2-btn');
 
-            // Resetear estilos de botones
             botones.forEach(btn => {
                 btn.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
                 btn.classList.add('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
             });
 
-            // Activar botón pulsado
             const activo = document.getElementById('filtro-sd2-' + categoria);
             if (activo) {
                 activo.classList.add('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
                 activo.classList.remove('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
             }
 
-            // Filtrar tarjetas
             tarjetas.forEach(t => {
                 if (categoria === 'todas' || t.dataset.categoria === categoria) {
                     t.classList.remove('hidden');
