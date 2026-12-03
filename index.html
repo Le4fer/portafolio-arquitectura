@@ -242,7 +242,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs font-mono text-slate-400">ESTRUCTURA CURRICULAR</p>
-                                    <p class="text-sm sm:text-base font-bold text-white">4 Sesiones Didácticas <span class="text-cyan-400 text-xs font-mono">(SD1 Activa)</span></p>
+                                    <p class="text-sm sm:text-base font-bold text-white">4 Sesiones Didácticas <span class="text-cyan-400 text-xs font-mono">(SD1 y SD2 Activa)</span></p>
                                 </div>
                             </div>
 
@@ -1006,19 +1006,134 @@
                  copiando la estructura de <article class="practice-card ..."> de SD 1.
                  ===================================================================== -->
             
-            <!-- PANEL SD 2 -->
-            <div id="panel-sd2" class="sd-panel hidden">
-                <div class="glass-panel rounded-3xl p-10 sm:p-14 text-center max-w-2xl mx-auto space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 flex items-center justify-center mx-auto">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <!-- SD2: Funcionamiento Interno del Computador -->
+            <div id="sd2" class="sesion-panel hidden">
+                <div class="bg-[#0f1629] border border-cyan-900/30 rounded-xl p-6 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div>
+                            <span class="text-cyan-400 font-mono text-xs tracking-wider">SESIÓN DIDÁCTICA 2 // ACTIVA</span>
+                            <h3 class="text-2xl font-bold text-white mt-1">Funcionamiento Interno del Computador</h3>
+                            <p class="text-gray-400 text-sm mt-2 max-w-3xl">
+                                Comprensión del ciclo de ejecución, la jerarquía de memoria y la interconexión
+                                de componentes internos según la agenda formativa de la UNETI. Duración: 3 semanas.
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-cyan-400 font-mono text-xs">PONDERACIÓN SD2</span>
+                            <span class="block text-3xl font-bold text-white">15%</span>
+                        </div>
                     </div>
-                    <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-400/30">
-                        SESIÓN DIDÁCTICA 2 ● ACTIVA
-                    </span>
-                    <h3 class="text-2xl font-bold text-white">Ensamblaje y Componentes Internos</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Este módulo está arquitectónicamente preparado para alojar las prácticas de laboratorio, diagramas de placa base, memorias y buses de datos correspondientes a la Sesión Didáctica 2.
-                    </p>
+
+                    <!-- Filtros SD2 -->
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-cyan-900/30">
+                        <button onclick="filtrarActividadesSD2('todas')" id="filtro-sd2-todas" class="filtro-sd2-btn active px-4 py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 text-sm font-mono transition-all">
+                            Todas (5)
+                        </button>
+                        <button onclick="filtrarActividadesSD2('cuadro')" id="filtro-sd2-cuadro" class="filtro-sd2-btn px-4 py-2 rounded-lg bg-gray-800/50 border border-gray-700 text-gray-400 text-sm font-mono transition-all hover:border-cyan-500/50">
+                            Cuadros Comparativos (3)
+                        </button>
+                        <button onclick="filtrarActividadesSD2('diagrama')" id="filtro-sd2-diagrama" class="filtro-sd2-btn px-4 py-2 rounded-lg bg-gray-800/50 border border-gray-700 text-gray-400 text-sm font-mono transition-all hover:border-cyan-500/50">
+                            Diagrama (1)
+                        </button>
+                        <button onclick="filtrarActividadesSD2('ensayo')" id="filtro-sd2-ensayo" class="filtro-sd2-btn px-4 py-2 rounded-lg bg-gray-800/50 border border-gray-700 text-gray-400 text-sm font-mono transition-all hover:border-cyan-500/50">
+                            Ensayo (1)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid de tarjetas SD2 -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-sd2">
+
+                    <!-- Práctica 06 -->
+                    <div class="actividad-sd2-card bg-[#0f1629] border border-cyan-900/30 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" data-categoria="cuadro">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded text-cyan-400 text-xs font-mono">Cuadro Comparativo</span>
+                                <span class="text-gray-500 text-xs font-mono">21 Nov 2026</span>
+                            </div>
+                            <h4 class="text-white font-bold text-lg mb-2">PRÁCTICA #06 — Jerarquía de Memoria</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Contraste de los 5 niveles de almacenamiento (L1, L2, RAM, Virtual, Disco)
+                                evaluando velocidad, capacidad, volatilidad y función en el ciclo de ejecución.
+                            </p>
+                            <button onclick="abrirModal('sd2-01')" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 text-sm font-mono hover:bg-cyan-500/20 transition-all">
+                                Ver Práctica y Reflexión →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Práctica 07 -->
+                    <div class="actividad-sd2-card bg-[#0f1629] border border-cyan-900/30 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" data-categoria="diagrama">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-violet-500/10 border border-violet-500/30 rounded text-violet-400 text-xs font-mono">Diagrama de Flujo</span>
+                                <span class="text-gray-500 text-xs font-mono">23 Nov 2026</span>
+                            </div>
+                            <h4 class="text-white font-bold text-lg mb-2">PRÁCTICA #07 — Ciclo POST → GPU</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Esquema del arranque y ejecución: BIOS/POST, carga del SO, ciclo Fetch-Decode-Execute
+                                de la CPU y salida gráfica de la GPU.
+                            </p>
+                            <button onclick="abrirModal('sd2-02')" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 text-sm font-mono hover:bg-cyan-500/20 transition-all">
+                                Ver Práctica y Reflexión →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Práctica 08 -->
+                    <div class="actividad-sd2-card bg-[#0f1629] border border-cyan-900/30 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" data-categoria="cuadro">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded text-cyan-400 text-xs font-mono">Cuadro Comparativo</span>
+                                <span class="text-gray-500 text-xs font-mono">25 Nov 2026</span>
+                            </div>
+                            <h4 class="text-white font-bold text-lg mb-2">PRÁCTICA #08 — Anatomía de la CPU</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Desglose de la Unidad Central de Procesamiento: ALU, Unidad de Control, Registros
+                                y los tres buses (datos, direcciones, control).
+                            </p>
+                            <button onclick="abrirModal('sd2-03')" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 text-sm font-mono hover:bg-cyan-500/20 transition-all">
+                                Ver Práctica y Reflexión →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Práctica 09 -->
+                    <div class="actividad-sd2-card bg-[#0f1629] border border-cyan-900/30 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" data-categoria="cuadro">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded text-cyan-400 text-xs font-mono">Cuadro Comparativo</span>
+                                <span class="text-gray-500 text-xs font-mono">27 Nov 2026</span>
+                            </div>
+                            <h4 class="text-white font-bold text-lg mb-2">PRÁCTICA #09 — Codificaciones Alfanuméricas</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Comparación de BCD, EBCDIC, FIELDATA y ASCII: bits por carácter, capacidad máxima
+                                y contexto histórico de uso.
+                            </p>
+                            <button onclick="abrirModal('sd2-04')" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 text-sm font-mono hover:bg-cyan-500/20 transition-all">
+                                Ver Práctica y Reflexión →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Práctica 10 -->
+                    <div class="actividad-sd2-card bg-[#0f1629] border border-cyan-900/30 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" data-categoria="ensayo">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded text-amber-400 text-xs font-mono">Ensayo + Evidencia</span>
+                                <span class="text-gray-500 text-xs font-mono">29 Nov 2026</span>
+                            </div>
+                            <h4 class="text-white font-bold text-lg mb-2">PRÁCTICA #10 — Periféricos y Microvideo</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Análisis de dispositivos de entrada/salida, representación binaria de datos y
+                                evidencia en microvideo de identificación de memorias en equipo real.
+                            </p>
+                            <button onclick="abrirModal('sd2-05')" class="w-full py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 text-sm font-mono hover:bg-cyan-500/20 transition-all">
+                                Ver Práctica y Reflexión →
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
