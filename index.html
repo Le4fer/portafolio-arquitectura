@@ -255,7 +255,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs font-mono text-slate-400">EVIDENCIAS DE LABORATORIO</p>
-                                    <p class="text-sm sm:text-base font-bold text-white">5 Prácticas Documentadas</p>
+                                    <p class="text-sm sm:text-base font-bold text-white">10 Prácticas Documentadas (SD1 + SD2)</p>
                                 </div>
                             </div>
 
@@ -1013,7 +1013,7 @@
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-400/30">
-                        SESIÓN DIDÁCTICA 2 // EN PREPARACIÓN
+                        SESIÓN DIDÁCTICA 2 ● ACTIVA
                     </span>
                     <h3 class="text-2xl font-bold text-white">Ensamblaje y Componentes Internos</h3>
                     <p class="text-slate-400 text-sm leading-relaxed">
@@ -1174,276 +1174,181 @@
             });
         }
 
+        function filtrarActividadesSD2(categoria) {
+            const tarjetas = document.querySelectorAll('.actividad-sd2-card');
+            const botones = document.querySelectorAll('.filtro-sd2-btn');
+
+            // Resetear estilos de botones
+            botones.forEach(btn => {
+                btn.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                btn.classList.add('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            });
+
+            // Activar botón pulsado
+            const activo = document.getElementById('filtro-sd2-' + categoria);
+            if (activo) {
+                activo.classList.add('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                activo.classList.remove('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            }
+
+            // Filtrar tarjetas
+            tarjetas.forEach(t => {
+                if (categoria === 'todas' || t.dataset.categoria === categoria) {
+                    t.classList.remove('hidden');
+                } else {
+                    t.classList.add('hidden');
+                }
+            });
+        }
+
         // 4. Base de datos con el contenido detallado y reflexiones de las 5 prácticas de SD1
         // NOTA: Puedes editar libremente el texto dentro de "reflexion" para adaptarlo aún más a tu estilo personal.
         const practicasDB = {
-            act1: {
+            // ============ SD2: Funcionamiento Interno del Computador ============
+            'sd2-01': {
                 categoria: 'Cuadro Comparativo',
-                fecha: '07 de Noviembre de 2026',
-                titulo: 'Análisis Comparativo: Computadoras Actuales vs. Computadores Cuánticos',
-                htmlContenido: `
-                    <p class="text-slate-300">
-                        Estudio contrastivo entre el paradigma computacional clásico (determinista y secuencial) y el paradigma cuántico (probabilístico y paralelo masivo) a través de 8 dimensiones fundamentales de arquitectura:
-                    </p>
-                    <div class="overflow-x-auto rounded-xl border border-slate-800">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                fecha: '21 Nov 2026',
+                titulo: 'Jerarquía de Almacenamiento: Del Núcleo al Disco',
+                contenido: `
+                    <p class="text-gray-300 mb-4">La jerarquía de almacenamiento organiza los niveles de memoria según velocidad, capacidad y costo. El principio rector es la <strong class="text-cyan-400">localidad</strong>: los datos usados con mayor frecuencia residen en los niveles superiores.</p>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="w-full text-sm border-collapse">
                             <thead>
-                                <tr class="bg-slate-900/90 text-cyan-300 font-mono border-b border-slate-800">
-                                    <th class="p-3.5">Criterio</th>
-                                    <th class="p-3.5">Computadoras Actuales (Clásicas)</th>
-                                    <th class="p-3.5">Computadores Cuánticos</th>
+                                <tr class="bg-cyan-500/10 text-cyan-400">
+                                    <th class="border border-cyan-900/50 p-2 text-left">Nivel</th>
+                                    <th class="border border-cyan-900/50 p-2 text-left">Tipo</th>
+                                    <th class="border border-cyan-900/50 p-2 text-left">Velocidad</th>
+                                    <th class="border border-cyan-900/50 p-2 text-left">Capacidad</th>
+                                    <th class="border border-cyan-900/50 p-2 text-left">Volátil</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-800/80 bg-slate-950/50">
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">1. Características</td>
-                                    <td class="p-3.5">Basadas en determinismo lógico y física clásica; ejecutan instrucciones de forma predecible y secuencial.</td>
-                                    <td class="p-3.5">Regidas por la mecánica cuántica; naturaleza probabilística que evalúa múltiples estados simultáneamente.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">2. Arquitectura</td>
-                                    <td class="p-3.5">Modelo de Von Neumann (CPU, ALU, Memoria RAM y buses físicos de comunicación).</td>
-                                    <td class="p-3.5">Procesadores cuánticos en entornos de criogenia extrema (cercanos al cero absoluto) asistidos por sistemas clásicos.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">3. Almacenamiento</td>
-                                    <td class="p-3.5"><strong>Bit:</strong> estado binario excluyente (0 o 1) en soportes magnéticos o celdas SSD NVMe.</td>
-                                    <td class="p-3.5"><strong>Cúbit (Qubit):</strong> aprovecha la superposición (0 y 1 a la vez) y el entrelazamiento cuántico.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">4. Dispositivos</td>
-                                    <td class="p-3.5">Obleas de silicio y microtransistores a escala nanométrica.</td>
-                                    <td class="p-3.5">Circuitos superconductores, trampas de iones y sistemas fotónicos manipulados por láser.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">5. Programación</td>
-                                    <td class="p-3.5">Lenguajes procedurales y orientados a objetos (Python, C++, C, Java) mediante compiladores.</td>
-                                    <td class="p-3.5">Compuertas lógicas cuánticas y SDKs especializados como <strong>Qiskit</strong> (IBM) o <strong>Cirq</strong> (Google).</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">6. Dinámica</td>
-                                    <td class="p-3.5">Ejecución lineal o multihilo; calcula un resultado a la vez mediante lógica booleana.</td>
-                                    <td class="p-3.5">Manipulación de ondas de probabilidad en paralelo masivo con colapso de medición final.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">7. Modelos Destacados</td>
-                                    <td class="p-3.5">AMD Ryzen, Intel Core, Apple Silicon (M-Series) y supercomputadores como Frontier y Fugaku.</td>
-                                    <td class="p-3.5">IBM Quantum System (Eagle, Heron), Google Sycamore y sistemas D-Wave.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">8. Ventajas y Limitaciones</td>
-                                    <td class="p-3.5"><span class="text-emerald-400">Ventaja:</span> Alta madurez, estabilidad y bajo costo.<br><span class="text-rose-400">Límite:</span> Barrera física del silicio y lentitud en problemas combinatorios gigantes.</td>
-                                    <td class="p-3.5"><span class="text-emerald-400">Ventaja:</span> Velocidad exponencial en criptografía y simulación molecular.<br><span class="text-rose-400">Límite:</span> Alta sensibilidad (decoherencia) y costos prohibitivos.</td>
-                                </tr>
+                            <tbody class="text-gray-300">
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L1 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (dentro del die)</td><td class="border border-cyan-900/50 p-2">~1 ns</td><td class="border border-cyan-900/50 p-2">32–64 KB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L2 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (backing store L1)</td><td class="border border-cyan-900/50 p-2">~4 ns</td><td class="border border-cyan-900/50 p-2">256 KB–1 MB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">RAM</td><td class="border border-cyan-900/50 p-2">DRAM (módulos DIMM)</td><td class="border border-cyan-900/50 p-2">~10–15 ns</td><td class="border border-cyan-900/50 p-2">8–32 GB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Virtual</td><td class="border border-cyan-900/50 p-2">Swap en disco gestionado por SO</td><td class="border border-cyan-900/50 p-2">Variable</td><td class="border border-cyan-900/50 p-2">= RAM + disco</td><td class="border border-cyan-900/50 p-2">No</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Disco</td><td class="border border-cyan-900/50 p-2">HDD / SSD (NAND)</td><td class="border border-cyan-900/50 p-2">0.1–10 ms</td><td class="border border-cyan-900/50 p-2">256 GB–4 TB</td><td class="border border-cyan-900/50 p-2">No</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-gray-300">La <strong class="text-cyan-400">ROM</strong> (BIOS/UEFI) se excluye por ser no volátil y de solo lectura, reservada al firmware de arranque.</p>
+                `,
+                reflexion: `La jerarquía no es un lujo de diseño sino una necesidad física: la SRAM es cara y la DRAM es lenta. Entenderla me permite diagnosticar cuellos de botella reales. En soporte Nvl 2, saber que un equipo "va lento" puede ser falta de RAM (swapping excesivo) o una caché L1 mal aprovechada por un binario mal compilado, cambia completamente el enfoque de la intervención.`
+            },
+            'sd2-02': {
+                categoria: 'Diagrama de Flujo',
+                fecha: '23 Nov 2026',
+                titulo: 'Ciclo de Arranque y Ejecución: BIOS → CPU → GPU',
+                contenido: `
+                    <p class="text-gray-300 mb-4">Al presionar el botón de encendido, el sistema atraviesa cinco fases secuenciales hasta renderizar el primer píxel en pantalla.</p>
+                    <div class="bg-[#0a0e1a] border border-violet-500/30 rounded-lg p-4 mb-4 font-mono text-sm text-violet-300 space-y-2">
+                        <div>1. [POWER] → Fuente de poder estabiliza 12V/5V/3.3V → señal PWR_OK</div>
+                        <div>2. [BIOS/UEFI] → POST verifica CPU, RAM, GPU, almacenamiento → carga bootloader</div>
+                        <div>3. [SO] → Kernel se despliega en RAM → inicializa drivers y servicios</div>
+                        <div>4. [CPU] → Ciclo <span class="text-cyan-400">FETCH → DECODE → EXECUTE</span> (ALU + CU + Registros)</div>
+                        <div>5. [GPU] → Framebuffer → señal de video → monitor (salida al usuario)</div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Cada flecha del diagrama depende de los <strong class="text-cyan-400">buses</strong>: el bus de datos transporta operandos, el de direcciones selecciona celdas de memoria y el de control sincroniza operaciones.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse">
+                            <thead><tr class="bg-violet-500/10 text-violet-400">
+                                <th class="border border-violet-900/50 p-2 text-left">Bus</th>
+                                <th class="border border-violet-900/50 p-2 text-left">Función</th>
+                                <th class="border border-violet-900/50 p-2 text-left">Ancho típico</th>
+                            </tr></thead>
+                            <tbody class="text-gray-300">
+                                <tr><td class="border border-violet-900/50 p-2 font-mono">Datos</td><td class="border border-violet-900/50 p-2">Transporta operandos e instrucciones</td><td class="border border-violet-900/50 p-2">64 bits</td></tr>
+                                <tr><td class="border border-violet-900/50 p-2 font-mono">Direcciones</td><td class="border border-violet-900/50 p-2">Selecciona celda de memoria</td><td class="border border-violet-900/50 p-2">32/64 bits</td></tr>
+                                <tr><td class="border border-violet-900/50 p-2 font-mono">Control</td><td class="border border-violet-900/50 p-2">Señales de lectura/escritura/IRQ</td><td class="border border-violet-900/50 p-2">Variable</td></tr>
                             </tbody>
                         </table>
                     </div>
                 `,
-                reflexion: `Al realizar esta comparativa, comprendí que pasar de las computadoras actuales a las cuánticas no es simplemente una cuestión de acelerar el hardware, sino de transformar por completo la lógica con la que procesamos la información. Estudiar los límites físicos de miniaturización del silicio y analizar cómo la superposición y el entrelazamiento cuántico resuelven en segundos problemas que a una máquina clásica le tomarían milenios, demuestra que la arquitectura actual es una etapa evolutiva. Como futuro Ingeniero en Informática, este análisis me impulsa a dominar los fundamentos físicos y arquitectónicos para estar preparado ante los cambios de paradigma tecnológico.`
+                reflexion: `Este diagrama me obligó a pensar en el computador como un flujo de estados, no como una lista de piezas. Cuando un equipo no enciende, el síntoma se ubica en una fase específica: sin PWR_OK es la fuente; sin pit de POST es RAM/CPU; si POST pasa pero no hay imagen es GPU o monitor. Es la base del triage multinivel que aplico como Auxiliar de Infraestructura.`
             },
-
-            act2: {
-                categoria: 'Infografía',
-                fecha: '10 de Noviembre de 2026',
-                titulo: 'Infografía Técnica: El Algoritmo Cuántico de Shor',
-                htmlContenido: `
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Bloque A -->
-                        <div class="p-4 rounded-xl bg-slate-900/80 border border-cyan-500/25 space-y-2">
-                            <span class="text-xs font-mono text-cyan-400 font-bold">01 // CONCEPTO CLAVE</span>
-                            <h4 class="font-bold text-white text-base">¿Qué es el Algoritmo de Shor?</h4>
-                            <p class="text-xs sm:text-sm text-slate-300">
-                                Formulado por Peter Shor en 1994, es un algoritmo cuántico que descompone números enteros grandes (N) en sus factores primos (p × q) en tiempo polinómico, aprovechando la superposición y el entrelazamiento de los cúbits.
-                            </p>
-                        </div>
-
-                        <!-- Bloque B -->
-                        <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/25 space-y-2">
-                            <span class="text-xs font-mono text-sky-400 font-bold">02 // ARQUITECTURA DE EJECUCIÓN</span>
-                            <h4 class="font-bold text-white text-base">Funcionamiento Paso a Paso</h4>
-                            <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-                                <li><strong>Entrada:</strong> Número entero compuesto N.</li>
-                                <li><strong>Superposición:</strong> Aplicación de puertas Hadamard.</li>
-                                <li><strong>QFT:</strong> Transformada Cuántica de Fourier para hallar el período (r).</li>
-                                <li><strong>Salida:</strong> Obtención de factores primos (p, q).</li>
-                            </ul>
-                        </div>
-
-                        <!-- Bloque C -->
-                        <div class="p-4 rounded-xl bg-slate-900/80 border border-rose-500/25 space-y-2">
-                            <span class="text-xs font-mono text-rose-400 font-bold">03 // DESAFÍO CRIPTOGRÁFICO</span>
-                            <h4 class="font-bold text-white text-base">Impacto en Ciberseguridad</h4>
-                            <p class="text-xs sm:text-sm text-slate-300">
-                                Mientras una supercomputadora clásica tardaría milenios en romper el cifrado <strong>RSA y ECC</strong> que protege la banca e internet, un ordenador cuántico escalable con Shor lo haría en minutos, impulsando la <strong>Criptografía Post-Cuántica</strong>.
-                            </p>
-                        </div>
-                    </div>
-                `,
-                reflexion: `Investigar y sintetizar visualmente el Algoritmo de Shor me permitió entender que la verdadera ventaja de la computación cuántica no radica únicamente en componentes más veloces, sino en cómo la física y la matemática redefinen la resolución de problemas complejos. Comprender que este algoritmo puede vulnerar los sistemas criptográficos actuales que protegen transacciones bancarias y comunicaciones críticas me alerta sobre la urgencia de prepararnos en ciberseguridad y adoptar estándares de criptografía post-cuántica en nuestra formación profesional.`
-            },
-
-            act3: {
+            'sd2-03': {
                 categoria: 'Cuadro Comparativo',
-                fecha: '12 de Noviembre de 2026',
-                titulo: 'Tabla Comparativa: Identificación de CPU y Características Técnicas',
-                htmlContenido: `
-                    <p class="text-slate-300">
-                        Evaluación técnica comparativa de tres unidades centrales de procesamiento (CPU) de distintas gamas arquitectónicas, detallando especificaciones y protocolos de mantenimiento:
-                    </p>
-                    <div class="overflow-x-auto rounded-xl border border-slate-800">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="bg-slate-900/90 text-cyan-300 font-mono border-b border-slate-800">
-                                    <th class="p-3.5">Especificación</th>
-                                    <th class="p-3.5">Equipo 1 (Alto Rendimiento)</th>
-                                    <th class="p-3.5">Equipo 2 (Gama Media)</th>
-                                    <th class="p-3.5">Equipo 3 (Bajo Consumo)</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-800/80 bg-slate-950/50">
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">Procesador</td>
-                                    <td class="p-3.5 text-cyan-300 font-semibold">AMD Ryzen 7 5700G (Radeon Graphics)</td>
-                                    <td class="p-3.5 text-sky-300 font-semibold">AMD Ryzen 5 2400G (Radeon Vega)</td>
-                                    <td class="p-3.5 text-slate-300 font-semibold">Intel Celeron CPU N2805</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">Generación</td>
-                                    <td class="p-3.5">Zen 3 (5ta Generación)</td>
-                                    <td class="p-3.5">Zen (1ra Gen / Raven Ridge)</td>
-                                    <td class="p-3.5">Silvermont (Airmont)</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">Zócalo (Socket)</td>
-                                    <td class="p-3.5 font-mono">AM4</td>
-                                    <td class="p-3.5 font-mono">AM4</td>
-                                    <td class="p-3.5 font-mono">BGA1170 (Soldado en placa)</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">Características Técnicas</td>
-                                    <td class="p-3.5">8 núcleos, 16 hilos, 3.80 GHz (Boost 4.6 GHz), Caché L3 16 MB, Radeon Vega 8.</td>
-                                    <td class="p-3.5">4 núcleos, 8 hilos, 3.90 GHz, Caché L3 4 MB, Radeon RX Vega 11.</td>
-                                    <td class="p-3.5">2 núcleos, 2 hilos, 1.46 GHz, Caché L2 1 MB, TDP ultra bajo de 4.5W.</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-semibold text-white">Uso y Cuidado</td>
-                                    <td class="p-3.5"><strong>Uso:</strong> Multitarea pesada, ingeniería y gaming.<br><strong>Cuidado:</strong> Limpieza periódica de polvo, UPS y flujo de aire óptimo.</td>
-                                    <td class="p-3.5"><strong>Uso:</strong> Ofimática y programación base.<br><strong>Cuidado:</strong> Evitar sobretensiones y monitorear temperatura bajo carga.</td>
-                                    <td class="p-3.5"><strong>Uso:</strong> Tareas ligeras y navegación básica.<br><strong>Cuidado:</strong> No obstruir ventilación pasiva y cuidar batería.</td>
-                                </tr>
+                fecha: '25 Nov 2026',
+                titulo: 'Anatomía de la CPU: ALU, CU, Registros y Bus',
+                contenido: `
+                    <p class="text-gray-300 mb-4">La CPU es el cerebro del sistema. Sus cuatro elementos internos cooperan en cada ciclo de instrucción.</p>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="w-full text-sm border-collapse">
+                            <thead><tr class="bg-cyan-500/10 text-cyan-400">
+                                <th class="border border-cyan-900/50 p-2 text-left">Componente</th>
+                                <th class="border border-cyan-900/50 p-2 text-left">Función</th>
+                                <th class="border border-cyan-900/50 p-2 text-left">Ejemplo de operación</th>
+                            </tr></thead>
+                            <tbody class="text-gray-300">
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ALU</td><td class="border border-cyan-900/50 p-2">Unidad Aritmético-Lógica</td><td class="border border-cyan-900/50 p-2">SUMA, AND, XOR, desplazamientos</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">CU</td><td class="border border-cyan-900/50 p-2">Unidad de Control</td><td class="border border-cyan-900/50 p-2">Decodifica opcode, emite señales</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Registros</td><td class="border border-cyan-900/50 p-2">Memoria ultrarrápida interna</td><td class="border border-cyan-900/50 p-2">PC, IR, ACC, FLAGS</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Bus</td><td class="border border-cyan-900/50 p-2">Interconexión con memoria/IO</td><td class="border border-cyan-900/50 p-2">Fetch de instrucción desde RAM</td></tr>
                             </tbody>
                         </table>
                     </div>
+                    <p class="text-gray-300">La <strong class="text-cyan-400">CU</strong> actúa como director de orquesta: lee la instrucción desde el registro PC, la decodifica y coordina a la ALU, los registros y el bus para ejecutarla en el orden correcto.</p>
                 `,
-                reflexion: `Analizar y comparar estos tres procesadores me permitió comprender de forma empírica cómo escalan los recursos internos del hardware entre una estación de trabajo de alto rendimiento, un equipo de gama media y un procesador móvil de bajo TDP. Identificar las diferencias en arquitectura, memoria caché L2/L3 y tipos de zócalo (como AM4 frente a BGA soldado) consolida el criterio técnico necesario para diagnosticar, actualizar y recomendar equipos de cómputo según las necesidades reales del usuario.`
+                reflexion: `Comparar la CPU con una orquesta me ayudó a internalizar que la velocidad del procesador no depende solo de la frecuencia (GHz), sino de cuántos ciclos se superponen (pipelining) y de la eficiencia de la CU. En la práctica #03 de SD1 comparé Ryzen 7 vs Celeron; ahora entiendo que la diferencia no es solo núcleos, sino que el Ryzen tiene más unidades ALU paralelas y caché L2/L3 más grande.`
             },
-
-            act4: {
+            'sd2-04': {
                 categoria: 'Cuadro Comparativo',
-                fecha: '14 de Noviembre de 2026',
-                titulo: 'Inventario Técnico: Herramientas de Hardware y Software de Diagnóstico',
-                htmlContenido: `
-                    <div class="space-y-5">
-                        <div>
-                            <h4 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-2">A. Implementos Físicos de Taller (Hardware)</h4>
-                            <div class="overflow-x-auto rounded-xl border border-slate-800">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-slate-900/90 text-cyan-300 font-mono border-b border-slate-800">
-                                            <th class="p-3">Implemento</th>
-                                            <th class="p-3">Función Técnica en Mantenimiento</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800/80 bg-slate-950/50">
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Destornilladores de Precisión</td>
-                                            <td class="p-3">Apertura controlada de gabinetes, laptops y remoción segura de tornillería en placas base sin dañar roscas.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Pasta Térmica</td>
-                                            <td class="p-3">Renovación de la interfaz conductora de calor entre el encapsulado del CPU/GPU y el disipador metálico.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Alcohol Isopropílico y Brocha Antiestática</td>
-                                            <td class="p-3">Limpieza profunda de circuitos electrónicos, eliminación de grasa, sulfatación y polvo adherido sin dejar residuos húmedos.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Soplador Eléctrico / Aire Comprimido</td>
-                                            <td class="p-3">Expulsión preventiva de acumulaciones de polvo en disipadores, ventiladores y fuentes de alimentación.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Pulsera Antiestática</td>
-                                            <td class="p-3">Descarga a tierra de la electricidad estática del técnico para evitar daños por ESD en memorias RAM y microchips.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="text-sm font-mono uppercase tracking-wider text-sky-400 mb-2">B. Herramientas de Telemetría y Diagnóstico (Software)</h4>
-                            <div class="overflow-x-auto rounded-xl border border-slate-800">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-slate-900/90 text-sky-300 font-mono border-b border-slate-800">
-                                            <th class="p-3">Software</th>
-                                            <th class="p-3">Aplicación Diagnóstica</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800/80 bg-slate-950/50">
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">CrystalDiskInfo</td>
-                                            <td class="p-3">Auditoría preventiva de unidades HDD y SSD mediante tecnología S.M.A.R.T. para evaluar salud, horas de uso y temperatura.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">CPU-Z</td>
-                                            <td class="p-3">Identificación detallada en tiempo real de arquitectura del procesador, multiplicadores, caché, placa madre y módulos RAM.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold text-white">Administrador de Tareas (Windows)</td>
-                                            <td class="p-3">Supervisión nativa del rendimiento en vivo de CPU, núcleos lógicos, memoria paginada, disco y procesos activos.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                fecha: '27 Nov 2026',
+                titulo: 'Codificaciones Alfanuméricas: BCD, EBCDIC, FIELDATA y ASCII',
+                contenido: `
+                    <p class="text-gray-300 mb-4">El computador asocia un código fijo o variable a cada carácter tecleado. La evolución fue de 6 a 8 bits para ampliar el repertorio.</p>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="w-full text-sm border-collapse">
+                            <thead><tr class="bg-cyan-500/10 text-cyan-400">
+                                <th class="border border-cyan-900/50 p-2 text-left">Código</th>
+                                <th class="border border-cyan-900/50 p-2 text-left">Bits</th>
+                                <th class="border border-cyan-900/50 p-2 text-left">Máx. caracteres</th>
+                                <th class="border border-cyan-900/50 p-2 text-left">Contexto</th>
+                            </tr></thead>
+                            <tbody class="text-gray-300">
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">BCD</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">2⁶ = 64</td><td class="border border-cyan-900/50 p-2">Primera generación</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">FIELDATA</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">64</td><td class="border border-cyan-900/50 p-2">Militar (transmisión)</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">EBCDIC</td><td class="border border-cyan-900/50 p-2">8</td><td class="border border-cyan-900/50 p-2">256</td><td class="border border-cyan-900/50 p-2">Mainframes IBM</td></tr>
+                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ASCII</td><td class="border border-cyan-900/50 p-2">7/8</td><td class="border border-cyan-900/50 p-2">128/256</td><td class="border border-cyan-900/50 p-2">Estándar universal</td></tr>
+                            </tbody>
+                        </table>
                     </div>
+                    <p class="text-gray-300">EBCDIC surgió por la necesidad de representar más caracteres que los 64 permitidos por BCD. Hoy, UTF-8 (extendido de ASCII) domina la web.</p>
                 `,
-                reflexion: `Catalogar y emplear estas herramientas transforma la visión sobre el soporte técnico: el mantenimiento profesional no consiste únicamente en reinstalar un sistema operativo cuando falla, sino en aplicar protocolos preventivos rigurosos. Combinar la protección electrostática y térmica en el plano físico con el monitoreo S.M.A.R.T. y de sensores mediante software evita fallos catastróficos y demuestra que cuidar el hardware es tan vital como saber programarlo.`
+                reflexion: `Este cuadro conecta arquitectura con mi trabajo en desarrollo web (PHP/WordPress): cuando un formulario muestra "caracteres raros" (Ã± por ñ), el problema es una codificación mismatch entre UTF-8 y ISO-8859-1. Entender que ASCII es de 7 bits y que los acentos requieren extensión me permite diagnosticar esos bugs sin googlear cada vez.`
             },
-
-            act5: {
-                categoria: 'Ensayo',
-                fecha: '16 de Noviembre de 2026',
-                titulo: 'Ensayo Académico: Más Allá del Silicio',
-                htmlContenido: `
-                    <div class="space-y-4 text-slate-300">
-                        <div class="p-4 rounded-xl bg-slate-900/70 border-l-4 border-cyan-400">
-                            <h4 class="font-bold text-white mb-1">Introducción</h4>
-                            <p class="text-sm">
-                                La informática contemporánea atraviesa una paradoja histórica: mientras exprimimos al máximo el rendimiento de los microprocesadores de silicio, las leyes de la física cuántica nos obligan a mirar hacia nuevos horizontes. Durante décadas construimos toda la infraestructura digital sobre cimientos binarios y secuenciales que hoy enfrentan límites físicos infranqueables ante el auge de la inteligencia artificial y el procesamiento masivo de datos.
-                            </p>
-                        </div>
-
-                        <div class="space-y-2">
-                            <h4 class="font-bold text-white">Desarrollo: El Agotamiento de la Ley de Moore y Nuevos Paradigmas</h4>
-                            <p class="text-sm">
-                                El modelo clásico fundamentado en la arquitectura de Von Neumann dominó la computación gracias a la miniaturización constante de transistores. Sin embargo, al acercarnos a escalas subnanométricas, fenómenos como el efecto túnel cuántico y la disipación térmica frenan la Ley de Moore, sumándose al clásico cuello de botella entre memoria y procesador.
-                            </p>
-                            <p class="text-sm">
-                                Frente a este escenario emergen tecnologías disruptivas: la <strong>computación cuántica</strong> (con cúbits en superposición), la <strong>informática fotónica</strong> (que transmite datos mediante fotones a la velocidad de la luz) y los <strong>procesadores neuromórficos</strong> (que imitan la eficiencia sináptica del cerebro humano). Esta transición redefine el perfil del Ingeniero en Informática, exigiendo comprender arquitecturas híbridas donde coexistan sistemas clásicos y cuánticos.
-                            </p>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-slate-900/70 border-l-4 border-purple-400">
-                            <h4 class="font-bold text-white mb-1">Conclusión</h4>
-                            <p class="text-sm">
-                                Comprender la transición más allá del silicio no es una simple curiosidad teórica, sino una necesidad estratégica para diseñar software e infraestructuras resilientes en las próximas décadas.
-                            </p>
-                        </div>
+            'sd2-05': {
+                categoria: 'Ensayo + Evidencia',
+                fecha: '29 Nov 2026',
+                titulo: 'Periféricos, Representación Binaria y Microvideo de Memoria',
+                contenido: `
+                    <p class="text-gray-300 mb-4">Los periféricos cierran el ciclo E/S: el usuario ingresa datos mediante teclado, ratón, pantalla táctil o micrófono; la máquina responde con monitor, impresora, altavoces o auriculares. Internamente, todo se reduce a <strong class="text-cyan-400">0 y 1</strong> procesados por puertas lógicas.</p>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="w-full text-sm border-collapse">
+                            <thead><tr class="bg-amber-500/10 text-amber-400">
+                                <th class="border border-amber-900/50 p-2 text-left">Categoría</th>
+                                <th class="border border-amber-900/50 p-2 text-left">Dispositivos</th>
+                                <th class="border border-amber-900/50 p-2 text-left">Transformación</th>
+                            </tr></thead>
+                            <tbody class="text-gray-300">
+                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Entrada</td><td class="border border-amber-900/50 p-2">Teclado, ratón, táctil, micrófono</td><td class="border border-amber-900/50 p-2">Humano → señal digital</td></tr>
+                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Salida</td><td class="border border-amber-900/50 p-2">Monitor, impresora, altavoz</td><td class="border border-amber-900/50 p-2">Digital → perceptible</td></tr>
+                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Mixto</td><td class="border border-amber-900/50 p-2">Pantalla táctil, módem</td><td class="border border-amber-900/50 p-2">Bidireccional</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-gray-300 mb-3"><strong class="text-cyan-400">Evidencia práctica:</strong> microvideo de ≤2 min documentando el desmontaje de un equipo real, identificando físicamente:</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1 mb-4">
+                        <li>Módulo DIMM de RAM DDR (memoria principal volátil)</li>
+                        <li>Chip de caché L1/L2 integrado en el die del procesador</li>
+                        <li>BIOS/UEFI en chip ROM (NoVolátil) soldado a la placa</li>
+                        <li>Disco HDD/SSD como almacenamiento persistente</li>
+                    </ul>
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-amber-300 text-sm font-mono">
+                        📹 Enlace del microvideo: [PEGAR URL DE YOUTUBE/DRIVE AQUÍ]
                     </div>
                 `,
-                reflexion: `Redactar este ensayo me llevó a reflexionar sobre el horizonte real de la Ingeniería en Informática. A menudo nos enfocamos exclusivamente en dominar los lenguajes o herramientas actuales sin detenernos a pensar que la base física sobre la que corren nuestros programas está cambiando. Comprender que los transistores de silicio tienen un límite físico y que las arquitecturas heterogéneas marcarán el futuro me confirma que la adaptabilidad y el dominio de los fundamentos teóricos son las habilidades más valiosas para un ingeniero.`
+                reflexion: `Grabar el microvideo me sacó de la teoría: tuve que abrir el gabinete, tocar el módulo RAM, leer la etiqueta DDR4-2400 y explicar en voz alta su función. Eso fija el conocimiento mucho más que leer la jerarquía. Además, el audio y la iluminación importan: es producción profesional académica, no un video casual. La representación binaria que estudié (puertas lógicas, conversiones bin/oct/hex) me hizo ver que un bit en la RAM es literalmente un transistor cargado; todo lo demás es abstracción encima.`
             }
         };
 
