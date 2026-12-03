@@ -1316,209 +1316,284 @@
         // 4. Base de datos con el contenido detallado y reflexiones de las 5 prácticas de SD1
         // NOTA: Puedes editar libremente el texto dentro de "reflexion" para adaptarlo aún más a tu estilo personal.
         const practicasDB = {
-            // ============ SD2: Funcionamiento Interno del Computador ============
+            // SD1: Fundamentos de Arquitectura
+            'sd1-01': {
+                categoria: 'Cuadro Comparativo',
+                fecha: '07 Nov 2026',
+                titulo: 'Análisis Comparativo: Computadoras Actuales vs. Cuánticas',
+                contenido: `<p class="text-gray-300 mb-4">Contraste técnico entre el modelo determinista de Von Neumann basado en silicio y los sistemas cuánticos probabilísticos basados en superposición y criogenia.</p>`,
+                reflexion: 'Esta práctica me permitió entender las diferencias fundamentales entre la computación clásica y cuántica.'
+            },
+            'sd1-02': {
+                categoria: 'Infografía',
+                fecha: '10 Nov 2026',
+                titulo: 'Infografía: El Algoritmo Cuántico de Shor',
+                contenido: `<p class="text-gray-300 mb-4">Esquema visual sobre la factorización polinómica de enteros mediante Transformada Cuántica de Fourier (QFT) y su impacto en la criptografía moderna.</p>`,
+                reflexion: 'El algoritmo de Shor demuestra el poder de la computación cuántica para romper cifrados RSA.'
+            },
+            'sd1-03': {
+                categoria: 'Cuadro Comparativo',
+                fecha: '12 Nov 2026',
+                titulo: 'Tabla Comparativa: Identificación de CPU y Características',
+                contenido: `<p class="text-gray-300 mb-4">Auditoría técnica de tres microprocesadores reales evaluando generación, zócalo (Socket), núcleos, hilos, frecuencias, caché y recomendaciones de cuidado.</p>`,
+                reflexion: 'Comparar Ryzen 7, Ryzen 5 y Celeron me ayudó a entender cómo los núcleos y la caché afectan el rendimiento.'
+            },
+            'sd1-04': {
+                categoria: 'Cuadro Comparativo',
+                fecha: '14 Nov 2026',
+                titulo: 'Inventario Técnico: Herramientas de Hardware y Software',
+                contenido: `<p class="text-gray-300 mb-4">Catalogación de implementos físicos antiestáticos/térmicos y software de telemetría (CrystalDiskInfo, CPU-Z, Administrador de Tareas).</p>`,
+                reflexion: 'Conocer las herramientas correctas es esencial para el diagnóstico técnico profesional.'
+            },
+            'sd1-05': {
+                categoria: 'Ensayo',
+                fecha: '16 Nov 2026',
+                titulo: 'Ensayo Académico: Más Allá del Silicio',
+                contenido: `<p class="text-gray-300 mb-4">Análisis crítico sobre el agotamiento físico del silicio, el cuello de botella Von Neumann y la transición hacia arquitecturas cuánticas, fotónicas y neuromórficas.</p>`,
+                reflexion: 'El futuro de la computación requiere nuevos paradigmas más allá del silicio tradicional.'
+            },
+            // SD2: Funcionamiento Interno del Computador
             'sd2-01': {
                 categoria: 'Cuadro Comparativo',
                 fecha: '21 Nov 2026',
                 titulo: 'Jerarquía de Almacenamiento: Del Núcleo al Disco',
-                contenido: `
-                    <p class="text-gray-300 mb-4">La jerarquía de almacenamiento organiza los niveles de memoria según velocidad, capacidad y costo. El principio rector es la <strong class="text-cyan-400">localidad</strong>: los datos usados con mayor frecuencia residen en los niveles superiores.</p>
-                    <div class="overflow-x-auto mb-4">
-                        <table class="w-full text-sm border-collapse">
-                            <thead>
-                                <tr class="bg-cyan-500/10 text-cyan-400">
-                                    <th class="border border-cyan-900/50 p-2 text-left">Nivel</th>
-                                    <th class="border border-cyan-900/50 p-2 text-left">Tipo</th>
-                                    <th class="border border-cyan-900/50 p-2 text-left">Velocidad</th>
-                                    <th class="border border-cyan-900/50 p-2 text-left">Capacidad</th>
-                                    <th class="border border-cyan-900/50 p-2 text-left">Volátil</th>
-                                </tr>
-                            </thead>
-                            <tbody class="text-gray-300">
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L1 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (dentro del die)</td><td class="border border-cyan-900/50 p-2">~1 ns</td><td class="border border-cyan-900/50 p-2">32–64 KB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L2 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (backing store L1)</td><td class="border border-cyan-900/50 p-2">~4 ns</td><td class="border border-cyan-900/50 p-2">256 KB–1 MB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">RAM</td><td class="border border-cyan-900/50 p-2">DRAM (módulos DIMM)</td><td class="border border-cyan-900/50 p-2">~10–15 ns</td><td class="border border-cyan-900/50 p-2">8–32 GB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Virtual</td><td class="border border-cyan-900/50 p-2">Swap en disco gestionado por SO</td><td class="border border-cyan-900/50 p-2">Variable</td><td class="border border-cyan-900/50 p-2">= RAM + disco</td><td class="border border-cyan-900/50 p-2">No</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Disco</td><td class="border border-cyan-900/50 p-2">HDD / SSD (NAND)</td><td class="border border-cyan-900/50 p-2">0.1–10 ms</td><td class="border border-cyan-900/50 p-2">256 GB–4 TB</td><td class="border border-cyan-900/50 p-2">No</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-gray-300">La <strong class="text-cyan-400">ROM</strong> (BIOS/UEFI) se excluye por ser no volátil y de solo lectura, reservada al firmware de arranque.</p>
-                `,
-                reflexion: `La jerarquía no es un lujo de diseño sino una necesidad física: la SRAM es cara y la DRAM es lenta. Entenderla me permite diagnosticar cuellos de botella reales. En soporte Nvl 2, saber que un equipo "va lento" puede ser falta de RAM (swapping excesivo) o una caché L1 mal aprovechada por un binario mal compilado, cambia completamente el enfoque de la intervención.`
+                contenido: `<p class="text-gray-300 mb-4">La jerarquía de almacenamiento organiza los niveles de memoria según velocidad, capacidad y costo. El principio rector es la <strong class="text-cyan-400">localidad</strong>: los datos usados con mayor frecuencia residen en los niveles superiores.</p>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border-collapse">
+                        <thead><tr class="bg-cyan-500/10 text-cyan-400">
+                            <th class="border border-cyan-900/50 p-2 text-left">Nivel</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Tipo</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Velocidad</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Capacidad</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Volátil</th>
+                        </tr></thead>
+                        <tbody class="text-gray-300">
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L1 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (dentro del die)</td><td class="border border-cyan-900/50 p-2">~1 ns</td><td class="border border-cyan-900/50 p-2">32–64 KB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">L2 Cache</td><td class="border border-cyan-900/50 p-2">SRAM (backing store L1)</td><td class="border border-cyan-900/50 p-2">~4 ns</td><td class="border border-cyan-900/50 p-2">256 KB–1 MB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">RAM</td><td class="border border-cyan-900/50 p-2">DRAM (módulos DIMM)</td><td class="border border-cyan-900/50 p-2">~10–15 ns</td><td class="border border-cyan-900/50 p-2">8–32 GB</td><td class="border border-cyan-900/50 p-2">Sí</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Virtual</td><td class="border border-cyan-900/50 p-2">Swap en disco gestionado por SO</td><td class="border border-cyan-900/50 p-2">Variable</td><td class="border border-cyan-900/50 p-2">= RAM + disco</td><td class="border border-cyan-900/50 p-2">No</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Disco</td><td class="border border-cyan-900/50 p-2">HDD / SSD (NAND)</td><td class="border border-cyan-900/50 p-2">0.1–10 ms</td><td class="border border-cyan-900/50 p-2">256 GB–4 TB</td><td class="border border-cyan-900/50 p-2">No</td></tr>
+                        </tbody>
+                    </table>
+                </div>`,
+                reflexion: 'La jerarquía no es un lujo de diseño sino una necesidad física: la SRAM es cara y la DRAM es lenta. Entenderla me permite diagnosticar cuellos de botella reales.'
             },
             'sd2-02': {
                 categoria: 'Diagrama de Flujo',
                 fecha: '23 Nov 2026',
                 titulo: 'Ciclo de Arranque y Ejecución: BIOS → CPU → GPU',
-                contenido: `
-                    <p class="text-gray-300 mb-4">Al presionar el botón de encendido, el sistema atraviesa cinco fases secuenciales hasta renderizar el primer píxel en pantalla.</p>
-                    <div class="bg-[#0a0e1a] border border-violet-500/30 rounded-lg p-4 mb-4 font-mono text-sm text-violet-300 space-y-2">
-                        <div>1. [POWER] → Fuente de poder estabiliza 12V/5V/3.3V → señal PWR_OK</div>
-                        <div>2. [BIOS/UEFI] → POST verifica CPU, RAM, GPU, almacenamiento → carga bootloader</div>
-                        <div>3. [SO] → Kernel se despliega en RAM → inicializa drivers y servicios</div>
-                        <div>4. [CPU] → Ciclo <span class="text-cyan-400">FETCH → DECODE → EXECUTE</span> (ALU + CU + Registros)</div>
-                        <div>5. [GPU] → Framebuffer → señal de video → monitor (salida al usuario)</div>
-                    </div>
-                    <p class="text-gray-300 mb-4">Cada flecha del diagrama depende de los <strong class="text-cyan-400">buses</strong>: el bus de datos transporta operandos, el de direcciones selecciona celdas de memoria y el de control sincroniza operaciones.</p>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm border-collapse">
-                            <thead><tr class="bg-violet-500/10 text-violet-400">
-                                <th class="border border-violet-900/50 p-2 text-left">Bus</th>
-                                <th class="border border-violet-900/50 p-2 text-left">Función</th>
-                                <th class="border border-violet-900/50 p-2 text-left">Ancho típico</th>
-                            </tr></thead>
-                            <tbody class="text-gray-300">
-                                <tr><td class="border border-violet-900/50 p-2 font-mono">Datos</td><td class="border border-violet-900/50 p-2">Transporta operandos e instrucciones</td><td class="border border-violet-900/50 p-2">64 bits</td></tr>
-                                <tr><td class="border border-violet-900/50 p-2 font-mono">Direcciones</td><td class="border border-violet-900/50 p-2">Selecciona celda de memoria</td><td class="border border-violet-900/50 p-2">32/64 bits</td></tr>
-                                <tr><td class="border border-violet-900/50 p-2 font-mono">Control</td><td class="border border-violet-900/50 p-2">Señales de lectura/escritura/IRQ</td><td class="border border-violet-900/50 p-2">Variable</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                `,
-                reflexion: `Este diagrama me obligó a pensar en el computador como un flujo de estados, no como una lista de piezas. Cuando un equipo no enciende, el síntoma se ubica en una fase específica: sin PWR_OK es la fuente; sin pit de POST es RAM/CPU; si POST pasa pero no hay imagen es GPU o monitor. Es la base del triage multinivel que aplico como Auxiliar de Infraestructura.`
+                contenido: `<p class="text-gray-300 mb-4">Al presionar el botón de encendido, el sistema atraviesa cinco fases secuenciales hasta renderizar el primer píxel en pantalla.</p>
+                <div class="bg-[#0a0e1a] border border-violet-500/30 rounded-lg p-4 mb-4 font-mono text-sm text-violet-300 space-y-2">
+                    <div>1. [POWER] → Fuente de poder estabiliza 12V/5V/3.3V → señal PWR_OK</div>
+                    <div>2. [BIOS/UEFI] → POST verifica CPU, RAM, GPU, almacenamiento → carga bootloader</div>
+                    <div>3. [SO] → Kernel se despliega en RAM → inicializa drivers y servicios</div>
+                    <div>4. [CPU] → Ciclo <span class="text-cyan-400">FETCH → DECODE → EXECUTE</span> (ALU + CU + Registros)</div>
+                    <div>5. [GPU] → Framebuffer → señal de video → monitor (salida al usuario)</div>
+                </div>`,
+                reflexion: 'Este diagrama me obligó a pensar en el computador como un flujo de estados, no como una lista de piezas.'
             },
             'sd2-03': {
                 categoria: 'Cuadro Comparativo',
                 fecha: '25 Nov 2026',
                 titulo: 'Anatomía de la CPU: ALU, CU, Registros y Bus',
-                contenido: `
-                    <p class="text-gray-300 mb-4">La CPU es el cerebro del sistema. Sus cuatro elementos internos cooperan en cada ciclo de instrucción.</p>
-                    <div class="overflow-x-auto mb-4">
-                        <table class="w-full text-sm border-collapse">
-                            <thead><tr class="bg-cyan-500/10 text-cyan-400">
-                                <th class="border border-cyan-900/50 p-2 text-left">Componente</th>
-                                <th class="border border-cyan-900/50 p-2 text-left">Función</th>
-                                <th class="border border-cyan-900/50 p-2 text-left">Ejemplo de operación</th>
-                            </tr></thead>
-                            <tbody class="text-gray-300">
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ALU</td><td class="border border-cyan-900/50 p-2">Unidad Aritmético-Lógica</td><td class="border border-cyan-900/50 p-2">SUMA, AND, XOR, desplazamientos</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">CU</td><td class="border border-cyan-900/50 p-2">Unidad de Control</td><td class="border border-cyan-900/50 p-2">Decodifica opcode, emite señales</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Registros</td><td class="border border-cyan-900/50 p-2">Memoria ultrarrápida interna</td><td class="border border-cyan-900/50 p-2">PC, IR, ACC, FLAGS</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Bus</td><td class="border border-cyan-900/50 p-2">Interconexión con memoria/IO</td><td class="border border-cyan-900/50 p-2">Fetch de instrucción desde RAM</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-gray-300">La <strong class="text-cyan-400">CU</strong> actúa como director de orquesta: lee la instrucción desde el registro PC, la decodifica y coordina a la ALU, los registros y el bus para ejecutarla en el orden correcto.</p>
-                `,
-                reflexion: `Comparar la CPU con una orquesta me ayudó a internalizar que la velocidad del procesador no depende solo de la frecuencia (GHz), sino de cuántos ciclos se superponen (pipelining) y de la eficiencia de la CU. En la práctica #03 de SD1 comparé Ryzen 7 vs Celeron; ahora entiendo que la diferencia no es solo núcleos, sino que el Ryzen tiene más unidades ALU paralelas y caché L2/L3 más grande.`
+                contenido: `<p class="text-gray-300 mb-4">La CPU es el cerebro del sistema. Sus cuatro elementos internos cooperan en cada ciclo de instrucción.</p>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border-collapse">
+                        <thead><tr class="bg-cyan-500/10 text-cyan-400">
+                            <th class="border border-cyan-900/50 p-2 text-left">Componente</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Función</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Ejemplo de operación</th>
+                        </tr></thead>
+                        <tbody class="text-gray-300">
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ALU</td><td class="border border-cyan-900/50 p-2">Unidad Aritmético-Lógica</td><td class="border border-cyan-900/50 p-2">SUMA, AND, XOR, desplazamientos</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">CU</td><td class="border border-cyan-900/50 p-2">Unidad de Control</td><td class="border border-cyan-900/50 p-2">Decodifica opcode, emite señales</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Registros</td><td class="border border-cyan-900/50 p-2">Memoria ultrarrápida interna</td><td class="border border-cyan-900/50 p-2">PC, IR, ACC, FLAGS</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">Bus</td><td class="border border-cyan-900/50 p-2">Interconexión con memoria/IO</td><td class="border border-cyan-900/50 p-2">Fetch de instrucción desde RAM</td></tr>
+                        </tbody>
+                    </table>
+                </div>`,
+                reflexion: 'Comparar la CPU con una orquesta me ayudó a internalizar que la velocidad del procesador no depende solo de la frecuencia (GHz), sino de cuántos ciclos se superponen (pipelining).'
             },
             'sd2-04': {
                 categoria: 'Cuadro Comparativo',
                 fecha: '27 Nov 2026',
                 titulo: 'Codificaciones Alfanuméricas: BCD, EBCDIC, FIELDATA y ASCII',
-                contenido: `
-                    <p class="text-gray-300 mb-4">El computador asocia un código fijo o variable a cada carácter tecleado. La evolución fue de 6 a 8 bits para ampliar el repertorio.</p>
-                    <div class="overflow-x-auto mb-4">
-                        <table class="w-full text-sm border-collapse">
-                            <thead><tr class="bg-cyan-500/10 text-cyan-400">
-                                <th class="border border-cyan-900/50 p-2 text-left">Código</th>
-                                <th class="border border-cyan-900/50 p-2 text-left">Bits</th>
-                                <th class="border border-cyan-900/50 p-2 text-left">Máx. caracteres</th>
-                                <th class="border border-cyan-900/50 p-2 text-left">Contexto</th>
-                            </tr></thead>
-                            <tbody class="text-gray-300">
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">BCD</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">2⁶ = 64</td><td class="border border-cyan-900/50 p-2">Primera generación</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">FIELDATA</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">64</td><td class="border border-cyan-900/50 p-2">Militar (transmisión)</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">EBCDIC</td><td class="border border-cyan-900/50 p-2">8</td><td class="border border-cyan-900/50 p-2">256</td><td class="border border-cyan-900/50 p-2">Mainframes IBM</td></tr>
-                                <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ASCII</td><td class="border border-cyan-900/50 p-2">7/8</td><td class="border border-cyan-900/50 p-2">128/256</td><td class="border border-cyan-900/50 p-2">Estándar universal</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-gray-300">EBCDIC surgió por la necesidad de representar más caracteres que los 64 permitidos por BCD. Hoy, UTF-8 (extendido de ASCII) domina la web.</p>
-                `,
-                reflexion: `Este cuadro conecta arquitectura con mi trabajo en desarrollo web (PHP/WordPress): cuando un formulario muestra "caracteres raros" (Ã± por ñ), el problema es una codificación mismatch entre UTF-8 y ISO-8859-1. Entender que ASCII es de 7 bits y que los acentos requieren extensión me permite diagnosticar esos bugs sin googlear cada vez.`
+                contenido: `<p class="text-gray-300 mb-4">El computador asocia un código fijo o variable a cada carácter tecleado. La evolución fue de 6 a 8 bits para ampliar el repertorio.</p>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border-collapse">
+                        <thead><tr class="bg-cyan-500/10 text-cyan-400">
+                            <th class="border border-cyan-900/50 p-2 text-left">Código</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Bits</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Máx. caracteres</th>
+                            <th class="border border-cyan-900/50 p-2 text-left">Contexto</th>
+                        </tr></thead>
+                        <tbody class="text-gray-300">
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">BCD</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">2⁶ = 64</td><td class="border border-cyan-900/50 p-2">Primera generación</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">FIELDATA</td><td class="border border-cyan-900/50 p-2">6</td><td class="border border-cyan-900/50 p-2">64</td><td class="border border-cyan-900/50 p-2">Militar (transmisión)</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">EBCDIC</td><td class="border border-cyan-900/50 p-2">8</td><td class="border border-cyan-900/50 p-2">256</td><td class="border border-cyan-900/50 p-2">Mainframes IBM</td></tr>
+                            <tr><td class="border border-cyan-900/50 p-2 font-mono text-cyan-300">ASCII</td><td class="border border-cyan-900/50 p-2">7/8</td><td class="border border-cyan-900/50 p-2">128/256</td><td class="border border-cyan-900/50 p-2">Estándar universal</td></tr>
+                        </tbody>
+                    </table>
+                </div>`,
+                reflexion: 'Este cuadro conecta arquitectura con mi trabajo en desarrollo web (PHP/WordPress): cuando un formulario muestra "caracteres raros", el problema es una codificación mismatch entre UTF-8 e ISO-8859-1.'
             },
             'sd2-05': {
                 categoria: 'Ensayo + Evidencia',
                 fecha: '29 Nov 2026',
                 titulo: 'Periféricos, Representación Binaria y Microvideo de Memoria',
-                contenido: `
-                    <p class="text-gray-300 mb-4">Los periféricos cierran el ciclo E/S: el usuario ingresa datos mediante teclado, ratón, pantalla táctil o micrófono; la máquina responde con monitor, impresora, altavoces o auriculares. Internamente, todo se reduce a <strong class="text-cyan-400">0 y 1</strong> procesados por puertas lógicas.</p>
-                    <div class="overflow-x-auto mb-4">
-                        <table class="w-full text-sm border-collapse">
-                            <thead><tr class="bg-amber-500/10 text-amber-400">
-                                <th class="border border-amber-900/50 p-2 text-left">Categoría</th>
-                                <th class="border border-amber-900/50 p-2 text-left">Dispositivos</th>
-                                <th class="border border-amber-900/50 p-2 text-left">Transformación</th>
-                            </tr></thead>
-                            <tbody class="text-gray-300">
-                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Entrada</td><td class="border border-amber-900/50 p-2">Teclado, ratón, táctil, micrófono</td><td class="border border-amber-900/50 p-2">Humano → señal digital</td></tr>
-                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Salida</td><td class="border border-amber-900/50 p-2">Monitor, impresora, altavoz</td><td class="border border-amber-900/50 p-2">Digital → perceptible</td></tr>
-                                <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Mixto</td><td class="border border-amber-900/50 p-2">Pantalla táctil, módem</td><td class="border border-amber-900/50 p-2">Bidireccional</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-gray-300 mb-3"><strong class="text-cyan-400">Evidencia práctica:</strong> microvideo de ≤2 min documentando el desmontaje de un equipo real, identificando físicamente:</p>
-                    <ul class="list-disc list-inside text-gray-300 space-y-1 mb-4">
-                        <li>Módulo DIMM de RAM DDR (memoria principal volátil)</li>
-                        <li>Chip de caché L1/L2 integrado en el die del procesador</li>
-                        <li>BIOS/UEFI en chip ROM (NoVolátil) soldado a la placa</li>
-                        <li>Disco HDD/SSD como almacenamiento persistente</li>
-                    </ul>
-                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-amber-300 text-sm font-mono">
-                        📹 Enlace del microvideo: [PEGAR URL DE YOUTUBE/DRIVE AQUÍ]
-                    </div>
-                `,
-                reflexion: `Grabar el microvideo me sacó de la teoría: tuve que abrir el gabinete, tocar el módulo RAM, leer la etiqueta DDR4-2400 y explicar en voz alta su función. Eso fija el conocimiento mucho más que leer la jerarquía. Además, el audio y la iluminación importan: es producción profesional académica, no un video casual. La representación binaria que estudié (puertas lógicas, conversiones bin/oct/hex) me hizo ver que un bit en la RAM es literalmente un transistor cargado; todo lo demás es abstracción encima.`
+                contenido: `<p class="text-gray-300 mb-4">Los periféricos cierran el ciclo E/S: el usuario ingresa datos mediante teclado, ratón, pantalla táctil o micrófono; la máquina responde con monitor, impresora, altavoces o auriculares. Internamente, todo se reduce a <strong class="text-cyan-400">0 y 1</strong> procesados por puertas lógicas.</p>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border-collapse">
+                        <thead><tr class="bg-amber-500/10 text-amber-400">
+                            <th class="border border-amber-900/50 p-2 text-left">Categoría</th>
+                            <th class="border border-amber-900/50 p-2 text-left">Dispositivos</th>
+                            <th class="border border-amber-900/50 p-2 text-left">Transformación</th>
+                        </tr></thead>
+                        <tbody class="text-gray-300">
+                            <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Entrada</td><td class="border border-amber-900/50 p-2">Teclado, ratón, táctil, micrófono</td><td class="border border-amber-900/50 p-2">Humano → señal digital</td></tr>
+                            <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Salida</td><td class="border border-amber-900/50 p-2">Monitor, impresora, altavoz</td><td class="border border-amber-900/50 p-2">Digital → perceptible</td></tr>
+                            <tr><td class="border border-amber-900/50 p-2 font-mono text-amber-300">Mixto</td><td class="border border-amber-900/50 p-2">Pantalla táctil, módem</td><td class="border border-amber-900/50 p-2">Bidireccional</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-gray-300 mb-3"><strong class="text-cyan-400">Evidencia práctica:</strong> microvideo de ≤2 min documentando el desmontaje de un equipo real, identificando físicamente:</p>
+                <ul class="list-disc list-inside text-gray-300 space-y-1 mb-4">
+                    <li>Módulo DIMM de RAM DDR (memoria principal volátil)</li>
+                    <li>Chip de caché L1/L2 integrado en el die del procesador</li>
+                    <li>BIOS/UEFI en chip ROM (NoVolátil) soldado a la placa</li>
+                    <li>Disco HDD/SSD como almacenamiento persistente</li>
+                </ul>
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-amber-300 text-sm font-mono">
+                    📹 Enlace del microvideo: [PEGAR URL DE YOUTUBE/DRIVE AQUÍ]
+                </div>`,
+                reflexion: 'Grabar el microvideo me sacó de la teoría: tuve que abrir el gabinete, tocar el módulo RAM, leer la etiqueta DDR4-2400 y explicar en voz alta su función. Eso fija el conocimiento mucho más que leer la jerarquía.'
             }
         };
 
-        // 5. Funciones para abrir y cerrar el Modal de detalle
-        const modal = document.getElementById('practice-modal');
-        const modalCategory = document.getElementById('modal-category');
-        const modalDate = document.getElementById('modal-date');
-        const modalTitle = document.getElementById('modal-title');
-        const modalBody = document.getElementById('modal-body');
+        // Función para cambiar entre sesiones didácticas
+        function cambiarSesion(sdId) {
+            // Ocultar todos los paneles
+            document.querySelectorAll('.sesion-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            
+            // Mostrar el panel seleccionado
+            const panelActivo = document.getElementById(sdId);
+            if (panelActivo) {
+                panelActivo.classList.remove('hidden');
+            }
+            
+            // Actualizar estilo de pestañas
+            document.querySelectorAll('.sesion-tab').forEach(tab => {
+                tab.classList.remove('bg-cyan-500', 'text-white');
+                tab.classList.add('bg-gray-800', 'text-gray-400');
+            });
+            
+            const tabActivo = document.getElementById('tab-' + sdId);
+            if (tabActivo) {
+                tabActivo.classList.remove('bg-gray-800', 'text-gray-400');
+                tabActivo.classList.add('bg-cyan-500', 'text-white');
+            }
+        }
 
+        // Función para filtrar actividades de SD1
+        function filtrarActividades(categoria) {
+            const tarjetas = document.querySelectorAll('.actividad-sd1-card');
+            const botones = document.querySelectorAll('.filtro-sd1-btn');
+
+            botones.forEach(btn => {
+                btn.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                btn.classList.add('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            });
+
+            const activo = document.getElementById('filtro-sd1-' + categoria);
+            if (activo) {
+                activo.classList.add('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                activo.classList.remove('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            }
+
+            tarjetas.forEach(t => {
+                if (categoria === 'todas' || t.dataset.categoria === categoria) {
+                    t.classList.remove('hidden');
+                } else {
+                    t.classList.add('hidden');
+                }
+            });
+        }
+
+        // Función para filtrar actividades de SD2
+        function filtrarActividadesSD2(categoria) {
+            const tarjetas = document.querySelectorAll('.actividad-sd2-card');
+            const botones = document.querySelectorAll('.filtro-sd2-btn');
+
+            botones.forEach(btn => {
+                btn.classList.remove('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                btn.classList.add('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            });
+
+            const activo = document.getElementById('filtro-sd2-' + categoria);
+            if (activo) {
+                activo.classList.add('active', 'bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-300');
+                activo.classList.remove('bg-gray-800/50', 'border-gray-700', 'text-gray-400');
+            }
+
+            tarjetas.forEach(t => {
+                if (categoria === 'todas' || t.dataset.categoria === categoria) {
+                    t.classList.remove('hidden');
+                } else {
+                    t.classList.add('hidden');
+                }
+            });
+        }
+
+        // Función para abrir modal
         function abrirModal(idActividad) {
             const data = practicasDB[idActividad];
             if (!data) return;
 
-            modalCategory.textContent = data.categoria;
-            modalDate.textContent = 'Fecha de creación: ' + data.fecha;
-            modalTitle.textContent = data.titulo;
-
-            // Construimos el contenido del modal incluyendo el bloque destacado de Reflexión Individual
+            document.getElementById('modal-categoria').textContent = data.categoria;
+            document.getElementById('modal-date').textContent = 'Fecha de creación: ' + data.fecha;
+            document.getElementById('modal-title').textContent = data.titulo;
+            
+            const modalBody = document.getElementById('modal-body');
             modalBody.innerHTML = `
                 <div class="space-y-4">
                     <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400">Desarrollo de la Práctica de Laboratorio</h4>
-                    ${data.htmlContenido}
-                </div>
-
-                <!-- BLOQUE DESTACADO: REFLEXIÓN DE APRENDIZAJE INDIVIDUAL (OBLIGATORIO EN RÚBRICA) -->
-                <div class="mt-6 p-5 rounded-2xl bg-gradient-to-r from-cyan-950/50 to-slate-900/90 border border-cyan-400/40 shadow-neon">
-                    <div class="flex items-center gap-2 mb-2">
-                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                        </svg>
-                        <h4 class="text-sm font-mono font-bold uppercase tracking-wider text-cyan-300">
-                            Reflexión de Aprendizaje Individual
-                        </h4>
+                    ${data.contenido}
+                    <div class="mt-6 pt-6 border-t border-cyan-900/30">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-3">Reflexión Individual de Aprendizaje</h4>
+                        <p class="text-gray-300 italic">${data.reflexion}</p>
                     </div>
-                    <p class="text-sm text-slate-200 leading-relaxed italic">
-                        "${data.reflexion}"
-                    </p>
                 </div>
             `;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden'; // Evitar scroll del fondo
+            
+            document.getElementById('practice-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
         }
 
+        // Función para cerrar modal
         function cerrarModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
+            document.getElementById('practice-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
         }
 
-        // Cerrar modal al hacer clic fuera de la caja o presionar la tecla Escape
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) cerrarModal();
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('practice-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrarModal();
+
+        // Cerrar modal con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarModal();
+            }
+        });
+
+        // Inicializar: mostrar SD1 al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            cambiarSesion('sd1');
         });
     </script>
 </body>
